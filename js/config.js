@@ -1,5 +1,5 @@
 /* =====================================================================
-   WT3D - CONFIGURACOES DO SITE (v10)
+   WT3D - CONFIGURACOES DO SITE (v11)
    ---------------------------------------------------------------------
    Aqui ficam os 2 links da planilha do Sistema da Loja e os valores
    PADRAO de contato. No dia a dia voce nao precisa mexer neste arquivo:
@@ -38,7 +38,7 @@ const CONFIG = {
   // Frase inicial de toda mensagem enviada pelo site
   saudacao: "Olá, WT3D! Vim pelo site.",
 
-  // VENDA NO SITE (v10): liga o botao "Comprar" (Mercado Pago + Melhor Envio).
+  // VENDA NO SITE (v11): liga o botao "Comprar" (Mercado Pago + Melhor Envio).
   // false = todos os produtos continuam com "Pedir pelo WhatsApp".
   // Tambem pode ser ligada SEM publicar o site: na aba pagina_site, linha
   // campo "venda_no_site" com valor "sim" (a planilha vale mais que este arquivo).

@@ -1,4 +1,6 @@
-# Site da Loja WT3D (v10 - 13/12/2026)
+# Site da Loja WT3D (v11 - 13/12/2026)
+
+> **v10 (outro chat, 13/12/2026):** igual à v09 + código de rastreamento do **Metricool** (marca WT3D) antes de `</head>`. As visitas do site aparecem no Metricool em Analytics › Site/Blog. **Toda página do site precisa manter esse código** (na v11 ele está nas 7 páginas).
 
 Vitrine da WT3D no Netlify, **ligada ao Sistema da Loja**. Não tem carrinho nem pagamento: o botão de compra abre o WhatsApp da loja com a mensagem pronta (produto, código, tamanho, cor, quantidade e observação).
 
@@ -134,7 +136,7 @@ Quando registrar o `wt3d.com.br` no registro.br: Netlify › **Domain management
 - **Imagem de compartilhamento** (prévia do link no WhatsApp/Instagram): agora é o ícone da WT3D, não mais a foto do urso.
 
 
-## Mudanças da v10 (13/12/2026) — compra no site
+## Mudanças da v11 (13/12/2026) — compra no site (feita sobre a v10 com Metricool)
 - **Compra com pagamento no site (Mercado Pago, Checkout Pro via API de Orders):** botão **Comprar** na página do produto e nos cartões → página **Finalizar compra** (`finalizar.html`) → pagamento no Mercado Pago (Pix, cartão, boleto, saldo) → página **Pedido recebido** (`pedido-recebido.html`). Sem cadastro de cliente.
 - **Regra do botão:** produto **Personalizável** ou **Sob consulta** → "Pedir orçamento pelo WhatsApp". Produto sem **peso e medidas da embalagem** (colunas `peso_g`, `embalagem_cm`, `envio_tamanhos` do `catalogo_site`, feitas pelo Sistema da Loja) → continua no WhatsApp.
 - **Frete pelo Melhor Envio**, a partir do CEP 09321-460 (Mauá-SP). **Retirada com o vendedor** só aparece para CEP de Mauá-SP; depois do pagamento, o cliente combina a retirada pelo WhatsApp.

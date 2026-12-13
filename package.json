@@ -1,6 +1,6 @@
 {
   "name": "wt3d-site-da-loja",
-  "version": "10.0.0",
+  "version": "11.0.0",
   "private": true,
   "description": "Site da Loja WT3D (Netlify): vitrine + compra com Mercado Pago e frete pelo Melhor Envio",
   "type": "module",

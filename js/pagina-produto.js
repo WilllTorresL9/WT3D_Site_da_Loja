@@ -1,5 +1,5 @@
 /* =====================================================================
-   WT3D - PAGINA DO PRODUTO (v10)
+   WT3D - PAGINA DO PRODUTO (v11)
    ---------------------------------------------------------------------
    Endereco: produto.html?codigo=P001
    Mostra galeria de fotos (miniaturas, setas, deslizar no celular e foto

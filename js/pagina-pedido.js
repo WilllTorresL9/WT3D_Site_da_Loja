@@ -1,5 +1,5 @@
 /* =====================================================================
-   WT3D - PEDIDO RECEBIDO (v10)
+   WT3D - PEDIDO RECEBIDO (v11)
    ---------------------------------------------------------------------
    Endereco: pedido-recebido.html?pedido=S261213-4F7K
    O Mercado Pago traz o cliente de volta para esta pagina depois do

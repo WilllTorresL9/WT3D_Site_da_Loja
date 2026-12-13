@@ -1,5 +1,5 @@
 /* =====================================================================
-   WT3D - BASE COMUM DO SITE (v10)
+   WT3D - BASE COMUM DO SITE (v11)
    ---------------------------------------------------------------------
    Usado pelas 3 paginas (inicio, produtos e produto). Aqui ficam:
    - leitura do catalogo do Sistema da Loja (aba "catalogo_site") e dos
@@ -109,7 +109,7 @@ function lerTamanhos(texto) {
   }).filter((t) => t.nome);
 }
 
-// Dados de envio vindos do sistema (v10): peso_g = 180 e embalagem_cm = "15x10x8"
+// Dados de envio vindos do sistema (v11): peso_g = 180 e embalagem_cm = "15x10x8"
 function lerEnvio(peso, medidas) {
   const p = numero(peso);
   const m = String(medidas || "").toLowerCase().replace(/,/g, ".").split(/[x×*]/).map((x) => Number(x.trim()));
@@ -245,7 +245,7 @@ async function carregarCatalogo() {
     fotos: lista(l.fotos, "|").map(caminhoFoto),
     destaque: sim(l.destaque),
     personalizavel: sim(l.personalizavel),
-    // Dados de envio (v10): peso embalado e medidas da caixa, para o frete.
+    // Dados de envio (v11): peso embalado e medidas da caixa, para o frete.
     // Sem eles o produto nao pode ser comprado no site (vai para o WhatsApp).
     envioPadrao: lerEnvio(l.peso_g, l.embalagem_cm),
     envioTamanhos: lerEnvioTamanhos(l.envio_tamanhos),

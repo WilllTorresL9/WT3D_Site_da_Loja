@@ -1,5 +1,5 @@
 /* =====================================================================
-   WT3D - FINALIZAR COMPRA (v10)
+   WT3D - FINALIZAR COMPRA (v11)
    ---------------------------------------------------------------------
    Endereco: finalizar.html?codigo=P001&tamanho=...&cor=...&qtd=1&obs=...
    (aberto pelo botao "Comprar" da pagina do produto).
