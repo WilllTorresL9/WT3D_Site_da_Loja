@@ -21,6 +21,23 @@ function cabecalhos(extra = {}) {
 
 const valorTexto = (v) => Number(v).toFixed(2);
 
+// O Mercado Pago recusa campos de texto vazios (ex.: complemento ""):
+// esta funcao tira do envio tudo que estiver vazio, em qualquer nivel.
+function semVazios(valor) {
+  if (Array.isArray(valor)) return valor.map(semVazios);
+  if (valor && typeof valor === "object") {
+    const limpo = {};
+    for (const [chave, v] of Object.entries(valor)) {
+      const x = semVazios(v);
+      const vazio = x === undefined || x === null || x === ""
+        || (typeof x === "object" && !Array.isArray(x) && Object.keys(x).length === 0);
+      if (!vazio) limpo[chave] = x;
+    }
+    return limpo;
+  }
+  return typeof valor === "string" ? valor.trim() : valor;
+}
+
 /* Cria a cobranca e devolve {id, checkout_url}.
    pedido = {pedido_id, itens, frete_nome, frete_valor, total, cliente, endereco}
    urlRetorno = pagina "Pedido recebido" do site */
@@ -76,7 +93,7 @@ export async function criarCobranca(pedido, urlRetorno) {
   const resposta = await fetch(`${API}/v1/orders`, {
     method: "POST",
     headers: cabecalhos({ "X-Idempotency-Key": pedido.pedido_id }),   // evita cobranca duplicada
-    body: JSON.stringify(corpo)
+    body: JSON.stringify(semVazios(corpo))
   });
   const texto = await resposta.text();
   if (!resposta.ok) throw new Error(`Mercado Pago respondeu ${resposta.status}: ${texto.slice(0, 400)}`);
