@@ -133,8 +133,12 @@ function lerEnvioTamanhos(texto) {
    - os demais -> "Comprar" no site (Mercado Pago), desde que o sistema
      informe peso e medidas da embalagem (senao, WhatsApp).
    tamanho = {nome, preco} escolhido (ou null) */
+function vendaNoSiteLigada() {
+  const planilha = String(WT3D.pagina.venda_no_site ?? "").trim();
+  return planilha ? sim(planilha) : Boolean(CONFIG.vendaNoSite);
+}
 function podeComprarNoSite(p, tamanho = null) {
-  if (!p || p.personalizavel || WT3D.origem !== "sistema") return false;
+  if (!p || p.personalizavel || WT3D.origem !== "sistema" || !vendaNoSiteLigada()) return false;
   const preco = tamanho ? tamanho.preco : (p.tamanhos && p.tamanhos.length ? null : p.preco);
   if (p.tamanhos && p.tamanhos.length && !tamanho) return p.tamanhos.some((t) => podeComprarNoSite(p, t));
   if (!preco) return false;

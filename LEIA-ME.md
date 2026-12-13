@@ -140,6 +140,7 @@ Quando registrar o `wt3d.com.br` no registro.br: Netlify › **Domain management
 - **Frete pelo Melhor Envio**, a partir do CEP 09321-460 (Mauá-SP). **Retirada com o vendedor** só aparece para CEP de Mauá-SP; depois do pagamento, o cliente combina a retirada pelo WhatsApp.
 - **Funções do Netlify** (`netlify/functions`, código comum em `netlify/lib`): `/api/frete`, `/api/criar-pedido`, `/api/aviso-mercadopago` (webhook) e `/api/situacao-pedido`. Elas recalculam preço e frete pelo catálogo oficial (a página não muda valores) e gravam o pedido na **aba privada `pedidos_site`** da planilha (contrato no documento do Projeto `especificacao-sistema-vendas-site.md`).
 - **Novas páginas:** `politica-privacidade.html` e `trocas-devolucoes.html` (texto inicial — revisar com contador/advogado quando formalizar). Rodapé com **Assistência técnica** (WhatsApp) e links das políticas.
+- **Chave liga/desliga da venda:** campo `venda_no_site` na aba `pagina_site` (`sim`/`nao`) ou `vendaNoSite` em `js/config.js` (começa desligada). Desligada, todos os produtos mostram "Pedir pelo WhatsApp".
 - **Publicação:** a partir da v10, pelo **GitHub ligado ao Netlify** (o envio de .zip não aceita funções). Arquivo `netlify.toml`.
 - **Variáveis no Netlify** (Project configuration › Environment variables — nunca no código):
   - `MP_ACCESS_TOKEN` — Access Token do Mercado Pago (de teste para testar; de produção para vender);
