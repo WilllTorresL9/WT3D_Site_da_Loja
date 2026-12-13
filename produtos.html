@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- ===== PAGINA DE PRODUTOS (v07) ===== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produtos | WT3D Impressão 3D</title>
+  <meta name="description" content="WT3D Impressão 3D: acessórios, decoração e peças personalizadas impressas em 3D. Escolha seu produto e compre direto pelo WhatsApp.">
+  <link rel="icon" type="image/png" href="img/marca/favicon.png">
+  <meta property="og:title" content="WT3D | Impressão 3D">
+  <meta property="og:description" content="Você imagina, a gente imprime. Acessórios 3D personalizados e multicor.">
+  <meta property="og:image" content="https://wt3d.com.br/img/marca/icone.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+  <!-- ================= FAIXA DE AVISO (texto da aba pagina_site) ================= -->
+  <div class="aviso" id="aviso" hidden>
+    <div class="container aviso__conteudo">
+      <span id="avisoTexto"></span>
+      <button type="button" class="aviso__fechar" id="fecharAviso" aria-label="Fechar aviso">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= CABECALHO (igual nas 3 paginas) ================= -->
+  <header class="cabecalho">
+    <div class="container cabecalho__conteudo">
+      <a href="index.html" class="cabecalho__logo" aria-label="WT3D - página inicial">
+        <img src="img/marca/logo-colorido.svg" alt="WT3D Impressão 3D">
+      </a>
+      <form class="busca busca--topo" id="formBusca" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="buscaTopo" placeholder="Buscar produtos..." aria-label="Buscar produtos">
+      </form>
+      <nav class="menu" id="menu" aria-label="Menu principal">
+        <a href="index.html">Início</a>
+        <a href="produtos.html" class="ativo">Produtos</a>
+        <a href="index.html#como-comprar">Como comprar</a>
+        <a href="index.html#personalizados">Personalizados</a>
+      </nav>
+      <a href="#" class="botao botao--whats botao--pequeno cabecalho__whats js-whats-geral">
+        <span class="icone-whats" aria-hidden="true"></span><span>Fale conosco</span>
+      </a>
+      <button class="menu-celular" id="botaoMenu" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="pagina-produtos">
+    <div class="container">
+      <!-- Caminho: Inicio > Produtos > Categoria -->
+      <nav class="trilha" id="trilha" aria-label="Você está em"></nav>
+
+      <div class="produtos-layout">
+        <!-- ================= FILTROS LATERAIS (no celular abrem por cima da pagina) ================= -->
+        <aside class="filtros" id="painelFiltros" aria-label="Filtros">
+          <div class="filtros__topo-celular">
+            <strong>Filtrar</strong>
+            <button type="button" class="filtros__fechar" id="fecharFiltros" aria-label="Fechar filtros">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+          </div>
+          <div class="filtros__conteudo" id="filtrosConteudo"></div>
+          <div class="filtros__rodape-celular">
+            <button type="button" class="botao botao--contorno" id="limparFiltrosCelular">Limpar</button>
+            <button type="button" class="botao botao--principal" id="verResultados">Ver resultados</button>
+          </div>
+        </aside>
+        <div class="filtros__fundo" id="fundoFiltros"></div>
+
+        <!-- ================= LISTA DE PRODUTOS ================= -->
+        <section class="lista" aria-live="polite">
+          <div class="lista__topo">
+            <div>
+              <h1 class="lista__titulo" id="tituloLista">Produtos</h1>
+              <p class="lista__contagem" id="contagem">Carregando produtos...</p>
+            </div>
+            <div class="lista__controles">
+              <button type="button" class="botao botao--contorno botao--pequeno lista__filtrar" id="abrirFiltros">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+                <span>Filtrar</span><span class="lista__filtrar-qtd" id="qtdFiltros" hidden></span>
+              </button>
+              <label class="ordenar">
+                <span>Ordenar por</span>
+                <select id="ordem">
+                  <option value="relevancia">Mais relevantes</option>
+                  <option value="menor">Menor preço</option>
+                  <option value="maior">Maior preço</option>
+                  <option value="nome">Nome (A a Z)</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <!-- Filtros escolhidos, cada um com "x" para tirar -->
+          <div class="etiquetas" id="etiquetas"></div>
+
+          <div class="grade grade--3" id="grade"></div>
+
+          <div class="vazio" id="vazio" hidden>
+            <h3 id="vazioTitulo">Nenhum produto encontrado</h3>
+            <p id="vazioTexto"></p>
+            <div class="vazio__botoes">
+              <button type="button" class="botao botao--contorno" id="limparVazio">Limpar filtros</button>
+              <a href="#" class="botao botao--whats js-whats-personalizado"><span class="icone-whats" aria-hidden="true"></span><span>Encomendar pelo WhatsApp</span></a>
+            </div>
+          </div>
+
+          <div class="centro"><button type="button" class="botao botao--contorno" id="carregarMais" hidden>Carregar mais produtos</button></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+
+  <!-- ================= RODAPE (igual nas 3 paginas) ================= -->
+  <footer class="rodape">
+    <div class="container rodape__conteudo">
+      <div>
+        <img src="img/marca/logo-branco.svg" alt="WT3D Impressão 3D" class="rodape__logo">
+        <p class="rodape__slogan">Você imagina, a gente imprime.</p>
+      </div>
+      <div>
+        <h4>Loja</h4>
+        <a href="produtos.html">Todos os produtos</a>
+        <a href="index.html#como-comprar">Como comprar</a>
+        <a href="index.html#personalizados">Personalizados</a>
+        <a href="index.html#sobre">Sobre</a>
+        <a href="trocas-devolucoes.html">Trocas e devoluções</a>
+        <a href="politica-privacidade.html">Política de privacidade</a>
+      </div>
+      <div>
+        <h4>Categorias</h4>
+        <div id="rodapeCategorias"></div>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <a href="#" class="js-whats-geral">WhatsApp</a>
+        <a href="#" class="js-whats-assistencia">Assistência técnica</a>
+        <a href="#" id="linkInstagram" target="_blank" rel="noopener">Instagram</a>
+        <a href="#" id="linkEmail">E-mail</a>
+        <span id="textoCidade"></span>
+      </div>
+    </div>
+    <div class="container rodape__final">
+      <span>&copy; <span id="ano"></span> WT3D Impressão 3D. Todos os direitos reservados.</span>
+    </div>
+  </footer>
+
+  <a href="#" class="whats-flutuante js-whats-geral" aria-label="Falar no WhatsApp"><span class="icone-whats" aria-hidden="true"></span></a>
+
+  <!-- Scripts (ordem: config -> reserva -> comum -> pagina) -->
+  <script src="js/config.js"></script>
+  <script src="js/reserva.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/pagina-produtos.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+campo,valor,explicacao
+aviso,,"Faixa no topo do site. Ex.: Encomendas de Natal até 15/12. Vazio = sem faixa"
+titulo,,"Título principal. Use / para quebrar a linha. Ex.: Você imagina,/a gente imprime. Vazio = texto padrão"
+subtitulo,,"Texto abaixo do título. Vazio = texto padrão"
+produto_topo,,"Código do produto da foto grande do topo. Vazio = primeiro produto em destaque"
+colecao_destaque,,"Categoria do cartão sobre a foto do topo. Ex.: Natal. Vazio = categoria do produto do topo"
+ordem_categorias,"Natal; Páscoa; Geek; Futebol; Religioso; Casa e Escritório; Personalizados","Ordem dos filtros, separados por ponto e vírgula. Categorias novas entram no final"
+whatsapp,,"Número da loja só com números: 55 + DDD + número. Ex.: 5511987654321"
+cidade,,"Cidade ou área de atendimento (rodapé). Vazio = não mostra"
+instagram,wt3d.oficial,"Instagram sem o @"
+email,wt3dbr@gmail.com,"E-mail da loja"
+saudacao,"Olá, WT3D! Vim pelo site.","Primeira frase das mensagens enviadas pelo WhatsApp"

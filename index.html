@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- ===== PAGINA INICIAL (v07) ===== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WT3D | Impressão 3D - Acessórios personalizados e multicor</title>
+  <meta name="description" content="WT3D Impressão 3D: acessórios, decoração e peças personalizadas impressas em 3D. Escolha seu produto e compre direto pelo WhatsApp.">
+  <link rel="icon" type="image/png" href="img/marca/favicon.png">
+  <meta property="og:title" content="WT3D | Impressão 3D">
+  <meta property="og:description" content="Você imagina, a gente imprime. Acessórios 3D personalizados e multicor.">
+  <meta property="og:image" content="https://wt3d.com.br/img/marca/icone.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+  <!-- ================= FAIXA DE AVISO (texto da aba pagina_site) ================= -->
+  <div class="aviso" id="aviso" hidden>
+    <div class="container aviso__conteudo">
+      <span id="avisoTexto"></span>
+      <button type="button" class="aviso__fechar" id="fecharAviso" aria-label="Fechar aviso">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= CABECALHO (igual nas 3 paginas) ================= -->
+  <header class="cabecalho">
+    <div class="container cabecalho__conteudo">
+      <a href="index.html" class="cabecalho__logo" aria-label="WT3D - página inicial">
+        <img src="img/marca/logo-colorido.svg" alt="WT3D Impressão 3D">
+      </a>
+      <form class="busca busca--topo" id="formBusca" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="buscaTopo" placeholder="Buscar produtos..." aria-label="Buscar produtos">
+      </form>
+      <nav class="menu" id="menu" aria-label="Menu principal">
+        <a href="index.html" class="ativo">Início</a>
+        <a href="produtos.html">Produtos</a>
+        <a href="index.html#como-comprar">Como comprar</a>
+        <a href="index.html#personalizados">Personalizados</a>
+      </nav>
+      <a href="#" class="botao botao--whats botao--pequeno cabecalho__whats js-whats-geral">
+        <span class="icone-whats" aria-hidden="true"></span><span>Fale conosco</span>
+      </a>
+      <button class="menu-celular" id="botaoMenu" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= APRESENTACAO ================= -->
+    <section class="hero" id="inicio">
+      <div class="container hero__conteudo">
+        <div class="hero__texto">
+          <p class="etiqueta">Impressão 3D sob medida</p>
+          <h1 id="heroTitulo">Você imagina,<br>a gente imprime.</h1>
+          <p class="hero__sub" id="heroTexto">Acessórios, decoração e peças personalizadas impressas em 3D, com acabamento multicor. Escolha o seu produto e finalize o pedido direto pelo WhatsApp.</p>
+          <div class="hero__botoes">
+            <a href="produtos.html" class="botao botao--principal">Ver todos os produtos</a>
+            <a href="#personalizados" class="botao botao--contorno">Quero um personalizado</a>
+          </div>
+          <ul class="hero__selos">
+            <li>Atendimento direto com quem fabrica</li>
+            <li>Impressão multicor</li>
+            <li>Projetos sob encomenda</li>
+          </ul>
+        </div>
+        <!-- Foto do topo: SOMENTE produtos marcados como Destaque no sistema.
+             Comeca escondida e so aparece depois que o catalogo carrega
+             (assim nenhuma foto antiga/fixa aparece ao abrir o site). -->
+        <div class="hero__imagem" id="heroBloco" hidden>
+          <a href="produtos.html" class="hero__foto" id="heroImagemLink" aria-label="Ver produto">
+            <img id="heroImagem" alt="" data-nome="WT3D">
+          </a>
+          <div class="hero__cartao" id="heroCartao" hidden>
+            <span class="hero__cartao-titulo" id="heroColecao"></span>
+            <a href="produtos.html" id="heroLink">Ver peças</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CATEGORIAS (atalhos para a pagina de produtos) ================= -->
+    <section class="secao" id="categorias">
+      <div class="container">
+        <div class="secao__topo">
+          <div>
+            <p class="etiqueta">Navegue por categoria</p>
+            <h2>Encontre a peça certa</h2>
+          </div>
+          <a href="produtos.html" class="link-seta">Ver todos os produtos</a>
+        </div>
+        <div class="categorias" id="listaCategorias"></div>
+      </div>
+    </section>
+
+    <!-- ================= DESTAQUES ================= -->
+    <section class="secao secao--clara" id="destaques">
+      <div class="container">
+        <div class="secao__topo">
+          <div>
+            <p class="etiqueta">Vitrine</p>
+            <h2 id="destaquesTitulo">Destaques da loja</h2>
+          </div>
+          <a href="produtos.html" class="link-seta">Ver catálogo completo</a>
+        </div>
+        <!-- Carrossel de destaques: passa de um produto para o outro a cada 2 s
+             (para ao passar o mouse; setas para avancar/voltar) -->
+        <div class="carrossel" id="carrossel">
+          <button type="button" class="carrossel__seta carrossel__seta--ant" id="carrosselAnt" aria-label="Produto anterior" hidden>&#8249;</button>
+          <div class="carrossel__janela">
+            <div class="carrossel__trilho" id="gradeDestaques"></div>
+          </div>
+          <button type="button" class="carrossel__seta carrossel__seta--prox" id="carrosselProx" aria-label="Próximo produto" hidden>&#8250;</button>
+        </div>
+        <div class="vazio" id="vazioDestaques" hidden>
+          <h3>Catálogo em atualização</h3>
+          <p>Estamos preparando as novidades. Fale com a gente pelo WhatsApp e encomende a sua peça.</p>
+          <a href="#" class="botao botao--whats js-whats-geral"><span class="icone-whats" aria-hidden="true"></span><span>Falar no WhatsApp</span></a>
+        </div>
+        <div class="centro"><a href="produtos.html" class="botao botao--principal">Ver todos os produtos</a></div>
+      </div>
+    </section>
+
+    <!-- ================= COMO COMPRAR ================= -->
+    <section class="secao" id="como-comprar">
+      <div class="container">
+        <p class="etiqueta">Simples e rápido</p>
+        <h2>Como comprar</h2>
+        <ol class="passos">
+          <li><span class="passos__numero">1</span><h3>Escolha o produto</h3>
+            <p>Use os filtros da página de produtos para encontrar a peça ideal e veja fotos, detalhes e cores.</p></li>
+          <li><span class="passos__numero">2</span><h3>Pague no site</h3>
+            <p>Clique em "Comprar", informe o CEP para calcular o frete e pague com segurança pelo Mercado Pago: Pix, cartão ou boleto.</p></li>
+          <li><span class="passos__numero">3</span><h3>Receba ou retire</h3>
+            <p>Enviamos pelos Correios ou transportadora com código de rastreio. Em Mauá-SP você também pode retirar com o vendedor. Peças personalizadas são combinadas pelo WhatsApp.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= PERSONALIZADOS ================= -->
+    <section class="secao secao--sem-topo" id="personalizados">
+      <div class="container">
+        <div class="faixa">
+          <div class="faixa__texto">
+            <p class="etiqueta etiqueta--clara">Sob encomenda</p>
+            <h2>Tem uma ideia? A gente transforma em peça.</h2>
+            <p>Brindes com o logo da sua empresa, mascotes de time, lembranças de festa, peças de reposição e projetos técnicos. Você conta o que precisa e a gente desenha, imprime e entrega.</p>
+          </div>
+          <a href="#" class="botao botao--branco js-whats-personalizado">
+            <span class="icone-whats" aria-hidden="true"></span><span>Pedir orçamento</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SOBRE ================= -->
+    <section class="secao secao--clara" id="sobre">
+      <div class="container sobre">
+        <img src="img/marca/icone.png" alt="" class="sobre__icone">
+        <div>
+          <p class="etiqueta">Sobre a WT3D</p>
+          <h2>Construindo camada por camada.</h2>
+          <p>A WT3D nasceu da experiência de anos na indústria modelando diversos tipos de produtos. Aqui, quem projeta é quem fabrica: cada peça passa pelo desenho, pela impressão e pela conferência antes de chegar até você.</p>
+          <p>Trabalhamos com modelos próprios e com modelos selecionados, sempre com cuidado no acabamento e atendimento próximo.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= RODAPE (igual nas 3 paginas) ================= -->
+  <footer class="rodape">
+    <div class="container rodape__conteudo">
+      <div>
+        <img src="img/marca/logo-branco.svg" alt="WT3D Impressão 3D" class="rodape__logo">
+        <p class="rodape__slogan">Você imagina, a gente imprime.</p>
+      </div>
+      <div>
+        <h4>Loja</h4>
+        <a href="produtos.html">Todos os produtos</a>
+        <a href="index.html#como-comprar">Como comprar</a>
+        <a href="index.html#personalizados">Personalizados</a>
+        <a href="index.html#sobre">Sobre</a>
+        <a href="trocas-devolucoes.html">Trocas e devoluções</a>
+        <a href="politica-privacidade.html">Política de privacidade</a>
+      </div>
+      <div>
+        <h4>Categorias</h4>
+        <div id="rodapeCategorias"></div>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <a href="#" class="js-whats-geral">WhatsApp</a>
+        <a href="#" class="js-whats-assistencia">Assistência técnica</a>
+        <a href="#" id="linkInstagram" target="_blank" rel="noopener">Instagram</a>
+        <a href="#" id="linkEmail">E-mail</a>
+        <span id="textoCidade"></span>
+      </div>
+    </div>
+    <div class="container rodape__final">
+      <span>&copy; <span id="ano"></span> WT3D Impressão 3D. Todos os direitos reservados.</span>
+    </div>
+  </footer>
+
+  <a href="#" class="whats-flutuante js-whats-geral" aria-label="Falar no WhatsApp"><span class="icone-whats" aria-hidden="true"></span></a>
+
+  <!-- Scripts (ordem: config -> reserva -> comum -> pagina) -->
+  <script src="js/config.js"></script>
+  <script src="js/reserva.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/pagina-inicio.js"></script>
+</body>
+</html>

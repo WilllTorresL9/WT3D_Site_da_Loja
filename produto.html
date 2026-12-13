@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- ===== PAGINA DO PRODUTO (v10) ===== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produto | WT3D Impressão 3D</title>
+  <meta name="description" content="WT3D Impressão 3D: acessórios, decoração e peças personalizadas impressas em 3D. Escolha seu produto e compre direto no site.">
+  <link rel="icon" type="image/png" href="img/marca/favicon.png">
+  <meta property="og:title" content="WT3D | Impressão 3D">
+  <meta property="og:description" content="Você imagina, a gente imprime. Acessórios 3D personalizados e multicor.">
+  <meta property="og:image" content="https://wt3d.com.br/img/marca/icone.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+  <!-- ================= FAIXA DE AVISO (texto da aba pagina_site) ================= -->
+  <div class="aviso" id="aviso" hidden>
+    <div class="container aviso__conteudo">
+      <span id="avisoTexto"></span>
+      <button type="button" class="aviso__fechar" id="fecharAviso" aria-label="Fechar aviso">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= CABECALHO (igual nas 3 paginas) ================= -->
+  <header class="cabecalho">
+    <div class="container cabecalho__conteudo">
+      <a href="index.html" class="cabecalho__logo" aria-label="WT3D - página inicial">
+        <img src="img/marca/logo-colorido.svg" alt="WT3D Impressão 3D">
+      </a>
+      <form class="busca busca--topo" id="formBusca" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="buscaTopo" placeholder="Buscar produtos..." aria-label="Buscar produtos">
+      </form>
+      <nav class="menu" id="menu" aria-label="Menu principal">
+        <a href="index.html">Início</a>
+        <a href="produtos.html" class="ativo">Produtos</a>
+        <a href="index.html#como-comprar">Como comprar</a>
+        <a href="index.html#personalizados">Personalizados</a>
+      </nav>
+      <a href="#" class="botao botao--whats botao--pequeno cabecalho__whats js-whats-geral">
+        <span class="icone-whats" aria-hidden="true"></span><span>Fale conosco</span>
+      </a>
+      <button class="menu-celular" id="botaoMenu" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="pagina-produto">
+    <div class="container">
+      <nav class="trilha" id="trilha" aria-label="Você está em"><a href="index.html">Início</a><span>›</span><a href="produtos.html">Produtos</a></nav>
+
+      <!-- Enquanto carrega -->
+      <p class="carregando" id="carregando">Carregando produto...</p>
+
+      <!-- Produto nao encontrado (codigo errado ou produto fora do site) -->
+      <div class="vazio" id="naoEncontrado" hidden>
+        <h3>Produto não encontrado</h3>
+        <p>Este produto não está mais disponível no site ou o link está incompleto. Veja os outros produtos da loja.</p>
+        <div class="vazio__botoes"><a href="produtos.html" class="botao botao--principal">Ver todos os produtos</a></div>
+      </div>
+
+      <div id="conteudoProduto" hidden>
+        <!-- ================= GALERIA + COMPRA ================= -->
+        <div class="produto">
+          <div class="galeria">
+            <div class="galeria__miniaturas" id="miniaturas"></div>
+            <div class="galeria__principal" id="galeriaPrincipal">
+              <img id="fotoPrincipal" src="" alt="" data-nome="">
+              <button type="button" class="galeria__seta galeria__seta--esq" id="fotoAnterior" aria-label="Foto anterior">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+              </button>
+              <button type="button" class="galeria__seta galeria__seta--dir" id="fotoProxima" aria-label="Próxima foto">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+              </button>
+              <span class="galeria__contador" id="contadorFotos"></span>
+            </div>
+          </div>
+
+          <div class="produto__compra">
+            <p class="produto__categorias" id="categoriasProduto"></p>
+            <h1 class="produto__nome" id="nomeProduto"></h1>
+            <p class="produto__codigo" id="codigoProduto"></p>
+            <div class="produto__selos" id="selosProduto"></div>
+            <p class="produto__preco" id="precoProduto"></p>
+            <p class="produto__resumo" id="resumoProduto"></p>
+
+            <div class="campo" id="campoTamanho" hidden>
+              <label for="tamanhoProduto">Tamanho</label>
+              <select id="tamanhoProduto"></select>
+            </div>
+            <div class="campo" id="campoCor">
+              <label for="corProduto">Cor</label>
+              <select id="corProduto"></select>
+            </div>
+            <div class="campo">
+              <label for="qtdProduto">Quantidade</label>
+              <div class="quantidade">
+                <button type="button" id="qtdMenos" aria-label="Diminuir">-</button>
+                <input type="number" id="qtdProduto" value="1" min="1" max="999">
+                <button type="button" id="qtdMais" aria-label="Aumentar">+</button>
+              </div>
+            </div>
+            <div class="campo">
+              <label for="obsProduto">Observação (opcional)</label>
+              <input type="text" id="obsProduto" placeholder="Ex.: nome para personalizar, data de entrega...">
+            </div>
+
+            <!-- Compra no site (Mercado Pago) ou pedido pelo WhatsApp (personalizados) -->
+            <a href="#" class="botao botao--principal botao--largo" id="comprarSite" hidden>Comprar</a>
+            <a href="#" class="botao botao--whats botao--largo" id="comprarProduto" target="_blank" rel="noopener">
+              <span class="icone-whats" aria-hidden="true"></span><span id="textoWhatsProduto">Pedir pelo WhatsApp</span>
+            </a>
+            <p class="produto__aviso" id="avisoCompra">Valores, prazos e entrega são confirmados no atendimento.</p>
+            <button type="button" class="produto__copiar" id="copiarLink">Copiar link deste produto</button>
+            <p class="produto__copiado" id="linkCopiado" hidden></p>
+
+            <ul class="produto__garantias">
+              <li>Atendimento direto com quem fabrica</li>
+              <li>Peça impressa sob encomenda, com conferência antes do envio</li>
+              <li>Entrega ou retirada combinadas no WhatsApp</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ================= DESCRICAO E CARACTERISTICAS ================= -->
+        <section class="produto__sobre" id="sobreProduto">
+          <div id="blocoDescricao">
+            <h2>Descrição</h2>
+            <p id="descricaoProduto"></p>
+          </div>
+          <div id="blocoDetalhes">
+            <h2>Características</h2>
+            <ul class="produto__detalhes" id="detalhesProduto"></ul>
+          </div>
+        </section>
+
+        <!-- ================= VEJA TAMBEM ================= -->
+        <section class="relacionados" id="relacionados" hidden>
+          <div class="secao__topo">
+            <h2>Veja também</h2>
+            <a href="produtos.html" class="link-seta" id="linkRelacionados">Ver mais produtos</a>
+          </div>
+          <div class="grade grade--4" id="gradeRelacionados"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Foto em tela cheia (clique na foto principal) -->
+  <div class="tela-cheia" id="telaCheia" hidden>
+    <button type="button" class="tela-cheia__fechar" id="fecharTelaCheia" aria-label="Fechar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <img id="fotoTelaCheia" src="" alt="" data-nome="">
+  </div>
+
+
+  <!-- ================= RODAPE (igual nas 3 paginas) ================= -->
+  <footer class="rodape">
+    <div class="container rodape__conteudo">
+      <div>
+        <img src="img/marca/logo-branco.svg" alt="WT3D Impressão 3D" class="rodape__logo">
+        <p class="rodape__slogan">Você imagina, a gente imprime.</p>
+      </div>
+      <div>
+        <h4>Loja</h4>
+        <a href="produtos.html">Todos os produtos</a>
+        <a href="index.html#como-comprar">Como comprar</a>
+        <a href="index.html#personalizados">Personalizados</a>
+        <a href="index.html#sobre">Sobre</a>
+        <a href="trocas-devolucoes.html">Trocas e devoluções</a>
+        <a href="politica-privacidade.html">Política de privacidade</a>
+      </div>
+      <div>
+        <h4>Categorias</h4>
+        <div id="rodapeCategorias"></div>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <a href="#" class="js-whats-geral">WhatsApp</a>
+        <a href="#" class="js-whats-assistencia">Assistência técnica</a>
+        <a href="#" id="linkInstagram" target="_blank" rel="noopener">Instagram</a>
+        <a href="#" id="linkEmail">E-mail</a>
+        <span id="textoCidade"></span>
+      </div>
+    </div>
+    <div class="container rodape__final">
+      <span>&copy; <span id="ano"></span> WT3D Impressão 3D. Todos os direitos reservados.</span>
+    </div>
+  </footer>
+
+  <a href="#" class="whats-flutuante js-whats-geral" aria-label="Falar no WhatsApp"><span class="icone-whats" aria-hidden="true"></span></a>
+
+  <!-- Scripts (ordem: config -> reserva -> comum -> pagina) -->
+  <script src="js/config.js"></script>
+  <script src="js/reserva.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/pagina-produto.js"></script>
+</body>
+</html>

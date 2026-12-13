@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- ===== POLITICA DE PRIVACIDADE (v10) ===== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Política de privacidade | WT3D Impressão 3D</title>
+  <meta name="description" content="Como a WT3D usa e protege os seus dados pessoais.">
+  <link rel="icon" type="image/png" href="img/marca/favicon.png">
+  <meta property="og:title" content="WT3D | Impressão 3D">
+  <meta property="og:description" content="Você imagina, a gente imprime. Acessórios 3D personalizados e multicor.">
+  <meta property="og:image" content="https://wt3d.com.br/img/marca/icone.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+  <!-- ================= FAIXA DE AVISO (texto da aba pagina_site) ================= -->
+  <div class="aviso" id="aviso" hidden>
+    <div class="container aviso__conteudo">
+      <span id="avisoTexto"></span>
+      <button type="button" class="aviso__fechar" id="fecharAviso" aria-label="Fechar aviso">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= CABECALHO (igual nas 3 paginas) ================= -->
+  <header class="cabecalho">
+    <div class="container cabecalho__conteudo">
+      <a href="index.html" class="cabecalho__logo" aria-label="WT3D - página inicial">
+        <img src="img/marca/logo-colorido.svg" alt="WT3D Impressão 3D">
+      </a>
+      <form class="busca busca--topo" id="formBusca" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="buscaTopo" placeholder="Buscar produtos..." aria-label="Buscar produtos">
+      </form>
+      <nav class="menu" id="menu" aria-label="Menu principal">
+        <a href="index.html">Início</a>
+        <a href="produtos.html">Produtos</a>
+        <a href="index.html#como-comprar">Como comprar</a>
+        <a href="index.html#personalizados">Personalizados</a>
+      </nav>
+      <a href="#" class="botao botao--whats botao--pequeno cabecalho__whats js-whats-geral">
+        <span class="icone-whats" aria-hidden="true"></span><span>Fale conosco</span>
+      </a>
+      <button class="menu-celular" id="botaoMenu" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="pagina-compra">
+    <div class="container container--estreito texto-legal">
+      <h1>Política de privacidade</h1>
+      <p class="compra__nota">Última atualização: 13/12/2026</p>
+      <p>A WT3D Impressão 3D ("WT3D") respeita a sua privacidade e trata os seus dados pessoais de acordo com a Lei Geral de Proteção de Dados (Lei 13.709/2018 — LGPD).</p>
+      <h2>1. Quais dados coletamos</h2>
+      <p>Quando você faz uma compra no site, coletamos: nome completo, CPF, celular, e-mail e endereço de entrega (ou o CEP, na retirada com o vendedor), além dos produtos escolhidos e da observação que você escrever. Não pedimos cadastro nem senha.</p>
+      <p>Os dados de pagamento (cartão, Pix, boleto) são informados diretamente na página do Mercado Pago. A WT3D <strong>não recebe nem guarda</strong> os dados do seu cartão.</p>
+      <h2>2. Para que usamos</h2>
+      <ul>
+        <li>Processar o pedido e o pagamento;</li>
+        <li>Calcular o frete, emitir a etiqueta de envio e informar o rastreio;</li>
+        <li>Falar com você sobre o pedido (WhatsApp, telefone ou e-mail);</li>
+        <li>Cumprir obrigações legais e fiscais.</li>
+      </ul>
+      <h2>3. Com quem compartilhamos</h2>
+      <p>Somente com quem precisa dos dados para concluir o pedido: o <strong>Mercado Pago</strong> (pagamento), o <strong>Melhor Envio</strong> e a transportadora escolhida, como os Correios (frete e entrega). Não vendemos nem cedemos seus dados para publicidade.</p>
+      <h2>4. Onde e por quanto tempo guardamos</h2>
+      <p>Os pedidos ficam em uma planilha privada da WT3D, com acesso restrito. Guardamos os dados pelo tempo necessário para o atendimento, trocas, garantias e obrigações legais.</p>
+      <h2>5. Seus direitos</h2>
+      <p>Você pode pedir a qualquer momento para confirmar, corrigir ou excluir os seus dados (quando a lei permitir), pelo e-mail <a href="mailto:wt3dbr@gmail.com">wt3dbr@gmail.com</a> ou pelo <a href="#" class="js-whats-geral">WhatsApp</a>.</p>
+      <h2>6. Cookies</h2>
+      <p>O site não usa cookies de publicidade. O seu navegador pode guardar informações técnicas apenas para o funcionamento das páginas.</p>
+    </div>
+  </main>
+
+  <!-- Foto em tela cheia (clique na foto principal) -->
+  <div class="tela-cheia" id="telaCheia" hidden>
+    <button type="button" class="tela-cheia__fechar" id="fecharTelaCheia" aria-label="Fechar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <img id="fotoTelaCheia" src="" alt="" data-nome="">
+  </div>
+
+
+  <!-- ================= RODAPE (igual nas 3 paginas) ================= -->
+  <footer class="rodape">
+    <div class="container rodape__conteudo">
+      <div>
+        <img src="img/marca/logo-branco.svg" alt="WT3D Impressão 3D" class="rodape__logo">
+        <p class="rodape__slogan">Você imagina, a gente imprime.</p>
+      </div>
+      <div>
+        <h4>Loja</h4>
+        <a href="produtos.html">Todos os produtos</a>
+        <a href="index.html#como-comprar">Como comprar</a>
+        <a href="index.html#personalizados">Personalizados</a>
+        <a href="index.html#sobre">Sobre</a>
+        <a href="trocas-devolucoes.html">Trocas e devoluções</a>
+        <a href="politica-privacidade.html">Política de privacidade</a>
+      </div>
+      <div>
+        <h4>Categorias</h4>
+        <div id="rodapeCategorias"></div>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <a href="#" class="js-whats-geral">WhatsApp</a>
+        <a href="#" class="js-whats-assistencia">Assistência técnica</a>
+        <a href="#" id="linkInstagram" target="_blank" rel="noopener">Instagram</a>
+        <a href="#" id="linkEmail">E-mail</a>
+        <span id="textoCidade"></span>
+      </div>
+    </div>
+    <div class="container rodape__final">
+      <span>&copy; <span id="ano"></span> WT3D Impressão 3D. Todos os direitos reservados.</span>
+    </div>
+  </footer>
+
+  <a href="#" class="whats-flutuante js-whats-geral" aria-label="Falar no WhatsApp"><span class="icone-whats" aria-hidden="true"></span></a>
+
+  <!-- Scripts (ordem: config -> reserva -> comum -> pagina) -->
+  <script src="js/config.js"></script>
+  <script src="js/reserva.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/pagina-simples.js"></script>
+</body>
+</html>

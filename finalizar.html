@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- ===== FINALIZAR COMPRA (v10) ===== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finalizar compra | WT3D Impressão 3D</title>
+  <meta name="description" content="Finalize sua compra na WT3D: frete calculado na hora e pagamento seguro pelo Mercado Pago.">
+  <link rel="icon" type="image/png" href="img/marca/favicon.png">
+  <meta property="og:title" content="WT3D | Impressão 3D">
+  <meta property="og:description" content="Você imagina, a gente imprime. Acessórios 3D personalizados e multicor.">
+  <meta property="og:image" content="https://wt3d.com.br/img/marca/icone.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+  <!-- ================= FAIXA DE AVISO (texto da aba pagina_site) ================= -->
+  <div class="aviso" id="aviso" hidden>
+    <div class="container aviso__conteudo">
+      <span id="avisoTexto"></span>
+      <button type="button" class="aviso__fechar" id="fecharAviso" aria-label="Fechar aviso">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= CABECALHO (igual nas 3 paginas) ================= -->
+  <header class="cabecalho">
+    <div class="container cabecalho__conteudo">
+      <a href="index.html" class="cabecalho__logo" aria-label="WT3D - página inicial">
+        <img src="img/marca/logo-colorido.svg" alt="WT3D Impressão 3D">
+      </a>
+      <form class="busca busca--topo" id="formBusca" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="buscaTopo" placeholder="Buscar produtos..." aria-label="Buscar produtos">
+      </form>
+      <nav class="menu" id="menu" aria-label="Menu principal">
+        <a href="index.html">Início</a>
+        <a href="produtos.html">Produtos</a>
+        <a href="index.html#como-comprar">Como comprar</a>
+        <a href="index.html#personalizados">Personalizados</a>
+      </nav>
+      <a href="#" class="botao botao--whats botao--pequeno cabecalho__whats js-whats-geral">
+        <span class="icone-whats" aria-hidden="true"></span><span>Fale conosco</span>
+      </a>
+      <button class="menu-celular" id="botaoMenu" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="pagina-compra">
+    <div class="container">
+      <nav class="trilha" aria-label="Você está em"><a href="index.html">Início</a><span>›</span><a href="produtos.html">Produtos</a><span>›</span><span>Finalizar compra</span></nav>
+      <h1 class="compra__titulo">Finalizar compra</h1>
+
+      <p class="carregando" id="carregando">Carregando...</p>
+
+      <!-- Produto que nao pode ser comprado no site (personalizado, sem envio...) -->
+      <div class="vazio" id="naoDisponivel" hidden>
+        <h3>Este produto não pode ser comprado direto no site</h3>
+        <p id="motivoNaoDisponivel">Fale com a gente pelo WhatsApp para fazer o pedido.</p>
+        <div class="vazio__botoes">
+          <a href="produtos.html" class="botao botao--contorno">Ver produtos</a>
+          <a href="#" class="botao botao--whats js-whats-geral"><span class="icone-whats" aria-hidden="true"></span><span>Falar no WhatsApp</span></a>
+        </div>
+      </div>
+
+      <div class="compra" id="conteudoCompra" hidden>
+        <form class="compra__form" id="formCompra" novalidate>
+          <!-- 1. Dados do comprador -->
+          <section class="compra__bloco">
+            <h2><span class="compra__numero">1</span> Seus dados</h2>
+            <div class="compra__grade">
+              <div class="campo campo--inteiro">
+                <label for="nome">Nome completo</label>
+                <input type="text" id="nome" autocomplete="name" maxlength="80" required>
+              </div>
+              <div class="campo">
+                <label for="cpf">CPF</label>
+                <input type="text" id="cpf" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" maxlength="14" required>
+              </div>
+              <div class="campo">
+                <label for="telefone">Celular (WhatsApp)</label>
+                <input type="text" id="telefone" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" maxlength="15" required>
+              </div>
+              <div class="campo campo--inteiro">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" autocomplete="email" maxlength="120" required>
+              </div>
+            </div>
+            <p class="compra__nota">O CPF é exigido para emitir a etiqueta de envio e para o pagamento.</p>
+          </section>
+
+          <!-- 2. Entrega -->
+          <section class="compra__bloco">
+            <h2><span class="compra__numero">2</span> Entrega</h2>
+            <div class="compra__cep">
+              <div class="campo">
+                <label for="cep">CEP</label>
+                <input type="text" id="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9" required>
+              </div>
+              <button type="button" class="botao botao--contorno" id="calcularFrete">Calcular frete</button>
+              <a class="compra__link" href="https://buscacepinter.correios.com.br/app/endereco/index.php" target="_blank" rel="noopener">Não sei meu CEP</a>
+            </div>
+            <p class="compra__cidade" id="cidadeCep" hidden></p>
+            <div class="compra__opcoes" id="opcoesFrete" role="radiogroup" aria-label="Opções de entrega"></div>
+            <div class="compra__grade" id="camposEndereco" hidden>
+              <div class="campo campo--inteiro">
+                <label for="logradouro">Rua / Avenida</label>
+                <input type="text" id="logradouro" autocomplete="address-line1" maxlength="120">
+              </div>
+              <div class="campo">
+                <label for="numero">Número</label>
+                <input type="text" id="numero" maxlength="20">
+              </div>
+              <div class="campo">
+                <label for="complemento">Complemento (opcional)</label>
+                <input type="text" id="complemento" maxlength="60" placeholder="Apto, bloco, referência">
+              </div>
+              <div class="campo campo--inteiro">
+                <label for="bairro">Bairro</label>
+                <input type="text" id="bairro" maxlength="60">
+              </div>
+            </div>
+            <p class="compra__nota" id="avisoRetirada" hidden>Na retirada com o vendedor, depois do pagamento você combina com a gente o dia e o local pelo WhatsApp.</p>
+          </section>
+
+          <!-- 3. Pagamento -->
+          <section class="compra__bloco">
+            <h2><span class="compra__numero">3</span> Pagamento</h2>
+            <p class="compra__texto">Você será levado para a página segura do <strong>Mercado Pago</strong> para pagar com Pix, cartão de crédito, boleto ou saldo. Depois do pagamento, você volta para o site.</p>
+            <div class="campo">
+              <label for="observacao">Observação para a WT3D (opcional)</label>
+              <input type="text" id="observacao" maxlength="300">
+            </div>
+            <label class="compra__aceite">
+              <input type="checkbox" id="aceite">
+              <span>Li e aceito a <a href="politica-privacidade.html" target="_blank">Política de privacidade</a> e a <a href="trocas-devolucoes.html" target="_blank">Política de trocas e devoluções</a>.</span>
+            </label>
+            <p class="compra__erro" id="erroCompra" role="alert" hidden></p>
+            <button type="submit" class="botao botao--principal botao--largo" id="botaoPagar">Ir para o pagamento</button>
+          </section>
+        </form>
+
+        <!-- Resumo do pedido -->
+        <aside class="compra__resumo" aria-label="Resumo do pedido">
+          <h2>Resumo do pedido</h2>
+          <div class="resumo__item" id="resumoItem"></div>
+          <dl class="resumo__valores">
+            <div><dt>Produtos</dt><dd id="resumoSubtotal">-</dd></div>
+            <div><dt>Frete</dt><dd id="resumoFrete">Calcule com o CEP</dd></div>
+            <div class="resumo__total"><dt>Total</dt><dd id="resumoTotal">-</dd></div>
+          </dl>
+          <a href="#" class="compra__link" id="voltarProduto">Alterar produto, tamanho ou quantidade</a>
+          <p class="resumo__seguro">Pagamento processado pelo Mercado Pago. A WT3D não recebe os dados do seu cartão.</p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Foto em tela cheia (clique na foto principal) -->
+  <div class="tela-cheia" id="telaCheia" hidden>
+    <button type="button" class="tela-cheia__fechar" id="fecharTelaCheia" aria-label="Fechar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <img id="fotoTelaCheia" src="" alt="" data-nome="">
+  </div>
+
+
+  <!-- ================= RODAPE (igual nas 3 paginas) ================= -->
+  <footer class="rodape">
+    <div class="container rodape__conteudo">
+      <div>
+        <img src="img/marca/logo-branco.svg" alt="WT3D Impressão 3D" class="rodape__logo">
+        <p class="rodape__slogan">Você imagina, a gente imprime.</p>
+      </div>
+      <div>
+        <h4>Loja</h4>
+        <a href="produtos.html">Todos os produtos</a>
+        <a href="index.html#como-comprar">Como comprar</a>
+        <a href="index.html#personalizados">Personalizados</a>
+        <a href="index.html#sobre">Sobre</a>
+        <a href="trocas-devolucoes.html">Trocas e devoluções</a>
+        <a href="politica-privacidade.html">Política de privacidade</a>
+      </div>
+      <div>
+        <h4>Categorias</h4>
+        <div id="rodapeCategorias"></div>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <a href="#" class="js-whats-geral">WhatsApp</a>
+        <a href="#" class="js-whats-assistencia">Assistência técnica</a>
+        <a href="#" id="linkInstagram" target="_blank" rel="noopener">Instagram</a>
+        <a href="#" id="linkEmail">E-mail</a>
+        <span id="textoCidade"></span>
+      </div>
+    </div>
+    <div class="container rodape__final">
+      <span>&copy; <span id="ano"></span> WT3D Impressão 3D. Todos os direitos reservados.</span>
+    </div>
+  </footer>
+
+  <a href="#" class="whats-flutuante js-whats-geral" aria-label="Falar no WhatsApp"><span class="icone-whats" aria-hidden="true"></span></a>
+
+  <!-- Scripts (ordem: config -> reserva -> comum -> pagina) -->
+  <script src="js/config.js"></script>
+  <script src="js/reserva.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/pagina-finalizar.js"></script>
+</body>
+</html>

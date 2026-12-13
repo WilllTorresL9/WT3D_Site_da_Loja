@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- ===== TROCAS E DEVOLUCOES (v10) ===== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trocas e devoluções | WT3D Impressão 3D</title>
+  <meta name="description" content="Política de trocas, devoluções e arrependimento da WT3D.">
+  <link rel="icon" type="image/png" href="img/marca/favicon.png">
+  <meta property="og:title" content="WT3D | Impressão 3D">
+  <meta property="og:description" content="Você imagina, a gente imprime. Acessórios 3D personalizados e multicor.">
+  <meta property="og:image" content="https://wt3d.com.br/img/marca/icone.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+  <!-- ================= FAIXA DE AVISO (texto da aba pagina_site) ================= -->
+  <div class="aviso" id="aviso" hidden>
+    <div class="container aviso__conteudo">
+      <span id="avisoTexto"></span>
+      <button type="button" class="aviso__fechar" id="fecharAviso" aria-label="Fechar aviso">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= CABECALHO (igual nas 3 paginas) ================= -->
+  <header class="cabecalho">
+    <div class="container cabecalho__conteudo">
+      <a href="index.html" class="cabecalho__logo" aria-label="WT3D - página inicial">
+        <img src="img/marca/logo-colorido.svg" alt="WT3D Impressão 3D">
+      </a>
+      <form class="busca busca--topo" id="formBusca" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="buscaTopo" placeholder="Buscar produtos..." aria-label="Buscar produtos">
+      </form>
+      <nav class="menu" id="menu" aria-label="Menu principal">
+        <a href="index.html">Início</a>
+        <a href="produtos.html">Produtos</a>
+        <a href="index.html#como-comprar">Como comprar</a>
+        <a href="index.html#personalizados">Personalizados</a>
+      </nav>
+      <a href="#" class="botao botao--whats botao--pequeno cabecalho__whats js-whats-geral">
+        <span class="icone-whats" aria-hidden="true"></span><span>Fale conosco</span>
+      </a>
+      <button class="menu-celular" id="botaoMenu" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="pagina-compra">
+    <div class="container container--estreito texto-legal">
+      <h1>Trocas e devoluções</h1>
+      <p class="compra__nota">Última atualização: 13/12/2026</p>
+      <h2>1. Direito de arrependimento (7 dias)</h2>
+      <p>Pelo Código de Defesa do Consumidor (art. 49), quem compra pela internet pode desistir da compra em até <strong>7 dias corridos</strong> depois de receber o produto. Basta nos avisar pelo <a href="#" class="js-whats-geral">WhatsApp</a> ou pelo e-mail <a href="mailto:wt3dbr@gmail.com">wt3dbr@gmail.com</a> com o número do pedido. O produto deve ser devolvido sem sinais de uso, com a embalagem. O valor pago, incluindo o frete, é devolvido pelo mesmo meio de pagamento.</p>
+      <h2>2. Produto com defeito</h2>
+      <p>Se a peça chegar com defeito de impressão ou de montagem, fale com a gente em até <strong>30 dias</strong> do recebimento, com fotos. Fazemos a troca por uma peça nova ou devolvemos o valor. O frete da devolução fica por nossa conta.</p>
+      <h2>3. Avaria no transporte</h2>
+      <p>Se a embalagem chegar danificada, fotografe a caixa e o produto assim que receber e nos envie. Resolvemos junto com a transportadora.</p>
+      <h2>4. Peças personalizadas</h2>
+      <p>Peças feitas sob medida (com nome, medidas ou desenho escolhidos por você) são combinadas pelo WhatsApp antes da produção, com aprovação do modelo. Defeitos de fabricação são sempre corrigidos.</p>
+      <h2>5. Prazo de produção</h2>
+      <p>Muitos produtos são impressos sob encomenda. O prazo de produção é informado no atendimento e somado ao prazo do frete.</p>
+      <h2>6. Assistência técnica</h2>
+      <p>Precisa de ajuda com uma peça da WT3D? Fale com a gente pela <a href="#" class="js-whats-assistencia">assistência técnica no WhatsApp</a>.</p>
+    </div>
+  </main>
+
+  <!-- Foto em tela cheia (clique na foto principal) -->
+  <div class="tela-cheia" id="telaCheia" hidden>
+    <button type="button" class="tela-cheia__fechar" id="fecharTelaCheia" aria-label="Fechar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <img id="fotoTelaCheia" src="" alt="" data-nome="">
+  </div>
+
+
+  <!-- ================= RODAPE (igual nas 3 paginas) ================= -->
+  <footer class="rodape">
+    <div class="container rodape__conteudo">
+      <div>
+        <img src="img/marca/logo-branco.svg" alt="WT3D Impressão 3D" class="rodape__logo">
+        <p class="rodape__slogan">Você imagina, a gente imprime.</p>
+      </div>
+      <div>
+        <h4>Loja</h4>
+        <a href="produtos.html">Todos os produtos</a>
+        <a href="index.html#como-comprar">Como comprar</a>
+        <a href="index.html#personalizados">Personalizados</a>
+        <a href="index.html#sobre">Sobre</a>
+        <a href="trocas-devolucoes.html">Trocas e devoluções</a>
+        <a href="politica-privacidade.html">Política de privacidade</a>
+      </div>
+      <div>
+        <h4>Categorias</h4>
+        <div id="rodapeCategorias"></div>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <a href="#" class="js-whats-geral">WhatsApp</a>
+        <a href="#" class="js-whats-assistencia">Assistência técnica</a>
+        <a href="#" id="linkInstagram" target="_blank" rel="noopener">Instagram</a>
+        <a href="#" id="linkEmail">E-mail</a>
+        <span id="textoCidade"></span>
+      </div>
+    </div>
+    <div class="container rodape__final">
+      <span>&copy; <span id="ano"></span> WT3D Impressão 3D. Todos os direitos reservados.</span>
+    </div>
+  </footer>
+
+  <a href="#" class="whats-flutuante js-whats-geral" aria-label="Falar no WhatsApp"><span class="icone-whats" aria-hidden="true"></span></a>
+
+  <!-- Scripts (ordem: config -> reserva -> comum -> pagina) -->
+  <script src="js/config.js"></script>
+  <script src="js/reserva.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/pagina-simples.js"></script>
+</body>
+</html>
