@@ -464,3 +464,57 @@ h3 { font-size: 1.1rem; font-weight: 600; }
   .compra__bloco { padding: 1.2rem; }
   .situacao { padding: 1.8rem 1.2rem; }
 }
+
+/* =====================================================================
+   v12 - ACOMPANHAR PEDIDO (acompanhar.html)
+   ===================================================================== */
+.acompanhar__titulo { margin-top: 2.2rem; }
+.acompanhar__form { margin-bottom: 1.2rem; }
+.acompanhar__campos { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 0.9rem; align-items: end; }
+.acompanhar__campos .botao { padding: 0.72rem 1.5rem; }
+#campoPedido { text-transform: uppercase; letter-spacing: .04em; }
+.acompanhar__resultado { margin-bottom: 2.5rem; }
+.acompanhar__topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
+.acompanhar__topo h2 { font-size: 1.35rem; margin: 0.2rem 0; }
+.acompanhar__data { color: var(--cinza); font-size: 0.9rem; }
+.acompanhar__texto { color: var(--cinza); margin: 0.4rem 0 1.2rem; }
+
+/* Linha do tempo das etapas */
+.etapas { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; margin: 1.6rem 0 1rem; padding: 0; counter-reset: etapa; }
+.etapas li { position: relative; text-align: center; font-size: 0.85rem; color: var(--cinza); padding-top: 2.4rem; }
+.etapas li::before { content: ""; position: absolute; top: 0.85rem; left: -50%; width: 100%; height: 3px; background: var(--borda); z-index: 0; }
+.etapas li:first-child::before { display: none; }
+.etapas li span.etapas__bola { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 30px; height: 30px; border-radius: 50%; background: var(--branco); border: 3px solid var(--borda); z-index: 1; display: grid; place-items: center; font-weight: 700; font-size: 0.8rem; color: var(--cinza); }
+.etapas li.feita { color: var(--marinho); }
+.etapas li.feita::before, .etapas li.atual::before { background: var(--azul); }
+.etapas li.feita span.etapas__bola { background: var(--azul); border-color: var(--azul); color: var(--branco); }
+.etapas li.atual { color: var(--marinho); font-weight: 600; }
+.etapas li.atual span.etapas__bola { border-color: var(--azul); color: var(--azul); box-shadow: 0 0 0 5px rgba(30, 107, 255, 0.14); }
+.etapas--cancelado li span.etapas__bola { border-color: var(--borda) !important; background: var(--branco) !important; color: var(--cinza) !important; box-shadow: none !important; }
+.etapas--cancelado li::before { background: var(--borda) !important; }
+.etapas--cancelado li { color: var(--cinza) !important; font-weight: 400 !important; }
+
+/* Rastreio */
+.rastreio { background: var(--gelo); border: 1px solid var(--borda); border-radius: 14px; padding: 1rem 1.2rem; margin-bottom: 1.2rem; }
+.rastreio > p:first-child { font-size: 0.85rem; color: var(--cinza); margin-bottom: 0.3rem; }
+.rastreio__linha { display: flex; align-items: center; gap: 0.7rem; flex-wrap: wrap; }
+.rastreio__linha strong { font-size: 1.15rem; letter-spacing: .05em; color: var(--marinho); margin-right: auto; word-break: break-all; }
+
+/* Itens e totais */
+.acompanhar__itens { border-top: 1px solid var(--borda); padding-top: 1rem; }
+.acompanhar__itens h3 { font-size: 1rem; margin-bottom: 0.6rem; }
+.acompanhar__itens ul { list-style: none; padding: 0; margin: 0 0 0.6rem; }
+.acompanhar__itens li, .acompanhar__linha { display: flex; justify-content: space-between; gap: 1rem; padding: 0.35rem 0; font-size: 0.95rem; }
+.acompanhar__itens li small { display: block; color: var(--cinza); font-size: 0.82rem; }
+.acompanhar__linha { color: var(--cinza); }
+.acompanhar__linha--total { color: var(--marinho); font-weight: 700; font-size: 1.05rem; border-top: 1px solid var(--borda); margin-top: 0.3rem; padding-top: 0.6rem; }
+.acompanhar__botoes { justify-content: flex-start; margin-top: 1.4rem; }
+
+@media (max-width: 720px) {
+  .acompanhar__campos { grid-template-columns: 1fr; }
+  .acompanhar__campos .botao { width: 100%; }
+  .etapas { font-size: 0.78rem; }
+  .etapas li { font-size: 0.75rem; }
+  .rastreio__linha strong { width: 100%; }
+  .acompanhar__botoes .botao, .rastreio__linha .botao { width: 100%; justify-content: center; }
+}

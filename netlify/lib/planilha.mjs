@@ -105,6 +105,18 @@ function letra(indice) {
 
 /* ---------- 3. Operacoes usadas pelas funcoes ---------- */
 
+// Colunas do proprio site, acrescentadas no FINAL da aba (o sistema nao
+// mexe nelas e nao depende da posicao delas). Ex.: email_enviado.
+export async function garantirColuna(nome) {
+  await garantirAba();
+  const { cabecalho } = await lerAba();
+  if (cabecalho.includes(nome)) return;
+  await sheets(`/values/${ABA}!${letra(cabecalho.length)}1?valueInputOption=RAW`, {
+    method: "PUT",
+    body: JSON.stringify({ values: [[nome]] })
+  });
+}
+
 // Acrescenta um pedido novo (objeto com as COLUNAS)
 export async function gravarPedido(pedido) {
   await garantirAba();

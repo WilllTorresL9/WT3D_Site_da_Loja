@@ -8,12 +8,14 @@
    Mercado Pago e so entao atualiza a aba pedidos_site.
    Opcional (mais seguranca): MP_WEBHOOK_SECRET = "assinatura secreta"
    mostrada no painel de Webhooks; com ela, avisos falsos sao recusados.
+   Pagamento aprovado: envia o e-mail de confirmacao ao cliente (v12).
    ===================================================================== */
 
 import crypto from "node:crypto";
 import { json, lerCorpo, variavel, agoraBrasilia } from "../lib/util.mjs";
 import { consultarCobranca, situacaoPagamento, formaPagamento } from "../lib/mercadopago.mjs";
 import { atualizarPedido } from "../lib/planilha.mjs";
+import { confirmarPorEmail, enderecoDoSite } from "../lib/pedidos.mjs";
 
 // Confere a assinatura x-signature do Mercado Pago (se a chave estiver configurada)
 function assinaturaValida(req, idDado) {
@@ -40,13 +42,15 @@ export default async (req) => {
     const order = await consultarCobranca(id);
     const pedidoId = order.external_reference;
     if (!pedidoId) return json({ ok: true, ignorado: "sem pedido" });
+    const situacao = situacaoPagamento(order);
     const atualizado = await atualizarPedido(pedidoId, {
-      status_pagamento: situacaoPagamento(order),
+      status_pagamento: situacao,
       forma_pagamento: formaPagamento(order),
       mp_pagamento_id: order.id,
       atualizado_em: agoraBrasilia()
     });
-    return json({ ok: true, pedido: pedidoId, atualizado });
+    const email = atualizado && situacao === "aprovado" ? await confirmarPorEmail(pedidoId, enderecoDoSite(req)) : "";
+    return json({ ok: true, pedido: pedidoId, atualizado, email });
   } catch (e) {
     console.error("aviso-mercadopago:", e);
     // Erro 500 faz o Mercado Pago tentar de novo mais tarde

@@ -1,4 +1,11 @@
-# Site da Loja WT3D (v11 - 13/12/2026)
+# Site da Loja WT3D (v12 - 14/12/2026)
+
+> **v12 (14/12/2026):** página **Acompanhar pedido** (`wt3d.com.br/acompanhar.html`) e **e-mail de confirmação** ao cliente.
+> - O cliente consulta com o **número do pedido + o e-mail da compra** e vê a linha do tempo (Pagamento aprovado › Em produção › Pronto › Enviado/Retirado), o código de rastreio, os itens e o total. As etapas e o rastreio vêm da aba `pedidos_site`, atualizada pelo fundador na tela **Pedidos do site** do sistema.
+> - Quando o Mercado Pago confirma o pagamento, o site envia **um e-mail** (sai do wt3dbr@gmail.com por uma ponte em Google Apps Script, `apps_script/ponte_email.gs`, instalada nessa conta; limite de ~100 e-mails por dia) com o número do pedido e o link de acompanhamento. A data do envio fica na coluna `email_enviado` (coluna do site, no final da aba), o que evita e-mail repetido. Se o Gmail falhar, o site tenta de novo quando o cliente abrir a página do pedido.
+> - Variáveis novas no Netlify: `EMAIL_PONTE_URL` (endereço do App da Web, termina em `/exec`) e `EMAIL_PONTE_CHAVE` (chave criada pela função `instalar()` do script, secreta). Passo a passo no começo do `apps_script/ponte_email.gs`.
+> - Link "Acompanhar pedido" no menu e no rodapé de todas as páginas e botão "Acompanhar este pedido" na página Pedido recebido.
+> - `/api/diagnostico` agora mostra se o Mercado Pago está em teste ou produção, se o Melhor Envio cota frete e se a ponte de e-mail aceita a chave (e quantos e-mails ainda podem sair no dia).
 
 > **v10 (outro chat, 13/12/2026):** igual à v09 + código de rastreamento do **Metricool** (marca WT3D) antes de `</head>`. As visitas do site aparecem no Metricool em Analytics › Site/Blog. **Toda página do site precisa manter esse código** (na v11 ele está nas 7 páginas).
 

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- ===== ACOMPANHAR PEDIDO (v12) ===== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acompanhar pedido | WT3D Impressão 3D</title>
+  <meta name="description" content="Acompanhe o seu pedido na WT3D: pagamento, produção, envio e código de rastreio.">
+  <link rel="icon" type="image/png" href="img/marca/favicon.png">
+  <meta property="og:title" content="WT3D | Impressão 3D">
+  <meta property="og:description" content="Você imagina, a gente imprime. Acessórios 3D personalizados e multicor.">
+  <meta property="og:image" content="https://wt3d.com.br/img/marca/icone.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+  <!-- Metricool: estatísticas de visitas do site (marca WT3D) -->
+  <script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"fe84bb4f43c091ba2b1ff199360a90cd"})});</script>
+</head>
+<body>
+
+  <!-- ================= FAIXA DE AVISO (texto da aba pagina_site) ================= -->
+  <div class="aviso" id="aviso" hidden>
+    <div class="container aviso__conteudo">
+      <span id="avisoTexto"></span>
+      <button type="button" class="aviso__fechar" id="fecharAviso" aria-label="Fechar aviso">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= CABECALHO (igual nas 3 paginas) ================= -->
+  <header class="cabecalho">
+    <div class="container cabecalho__conteudo">
+      <a href="index.html" class="cabecalho__logo" aria-label="WT3D - página inicial">
+        <img src="img/marca/logo-colorido.svg" alt="WT3D Impressão 3D">
+      </a>
+      <form class="busca busca--topo" id="formBusca" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="buscaTopo" placeholder="Buscar produtos..." aria-label="Buscar produtos">
+      </form>
+      <nav class="menu" id="menu" aria-label="Menu principal">
+        <a href="index.html">Início</a>
+        <a href="produtos.html">Produtos</a>
+        <a href="index.html#como-comprar">Como comprar</a>
+        <a href="index.html#personalizados">Personalizados</a>
+        <a href="acompanhar.html">Acompanhar pedido</a>
+      </nav>
+      <a href="#" class="botao botao--whats botao--pequeno cabecalho__whats js-whats-geral">
+        <span class="icone-whats" aria-hidden="true"></span><span>Fale conosco</span>
+      </a>
+      <button class="menu-celular" id="botaoMenu" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="pagina-compra">
+    <div class="container container--estreito">
+      <h1 class="compra__titulo acompanhar__titulo">Acompanhar pedido</h1>
+
+      <!-- 1. Consulta: numero do pedido + e-mail da compra -->
+      <form class="compra__bloco acompanhar__form" id="formAcompanhar" novalidate>
+        <p class="compra__texto">Digite o número do pedido (está no e-mail de confirmação) e o e-mail usado na compra.</p>
+        <div class="compra__erro" id="erroAcompanhar" hidden></div>
+        <div class="acompanhar__campos">
+          <div class="campo">
+            <label for="campoPedido">Número do pedido</label>
+            <input type="text" id="campoPedido" placeholder="S261214-4F7K" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14">
+          </div>
+          <div class="campo">
+            <label for="campoEmail">E-mail da compra</label>
+            <input type="email" id="campoEmail" placeholder="seuemail@exemplo.com" autocomplete="email">
+          </div>
+          <button type="submit" class="botao botao--principal" id="botaoConsultar">Consultar</button>
+        </div>
+      </form>
+
+      <!-- 2. Resultado -->
+      <section class="compra__bloco acompanhar__resultado" id="resultado" hidden aria-live="polite">
+        <div class="acompanhar__topo">
+          <div>
+            <p class="situacao__pedido">Pedido <strong id="resNumero"></strong></p>
+            <h2 id="resTitulo"></h2>
+            <p class="acompanhar__data" id="resData"></p>
+          </div>
+          <p class="situacao__selo" id="resSelo"></p>
+        </div>
+
+        <ol class="etapas" id="resEtapas"></ol>
+        <p class="acompanhar__texto" id="resTexto"></p>
+
+        <div class="rastreio" id="resRastreio" hidden>
+          <p>Código de rastreio</p>
+          <div class="rastreio__linha">
+            <strong id="resCodigo"></strong>
+            <button type="button" class="botao botao--contorno botao--pequeno" id="botaoCopiar">Copiar código</button>
+            <a href="https://melhorrastreio.com.br/" class="botao botao--principal botao--pequeno" target="_blank" rel="noopener">Rastrear a entrega</a>
+          </div>
+          <p class="compra__nota">Copie o código e cole no site de rastreio (Melhor Rastreio). A atualização pode levar até 1 dia útil depois do envio.</p>
+        </div>
+
+        <div class="acompanhar__itens">
+          <h3>Itens</h3>
+          <ul id="resItens"></ul>
+          <div class="acompanhar__linha"><span id="resEntregaNome">Entrega</span><span id="resFrete"></span></div>
+          <div class="acompanhar__linha acompanhar__linha--total"><span>Total</span><span id="resTotal"></span></div>
+        </div>
+
+        <div class="situacao__botoes acompanhar__botoes">
+          <a href="#" class="botao botao--whats" id="resWhats" target="_blank" rel="noopener">
+            <span class="icone-whats" aria-hidden="true"></span><span id="resWhatsTexto">Falar sobre o pedido</span>
+          </a>
+          <button type="button" class="botao botao--contorno" id="botaoOutro">Consultar outro pedido</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Foto em tela cheia (clique na foto principal) -->
+  <div class="tela-cheia" id="telaCheia" hidden>
+    <button type="button" class="tela-cheia__fechar" id="fecharTelaCheia" aria-label="Fechar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <img id="fotoTelaCheia" src="" alt="" data-nome="">
+  </div>
+
+
+  <!-- ================= RODAPE (igual nas 3 paginas) ================= -->
+  <footer class="rodape">
+    <div class="container rodape__conteudo">
+      <div>
+        <img src="img/marca/logo-branco.svg" alt="WT3D Impressão 3D" class="rodape__logo">
+        <p class="rodape__slogan">Você imagina, a gente imprime.</p>
+      </div>
+      <div>
+        <h4>Loja</h4>
+        <a href="produtos.html">Todos os produtos</a>
+        <a href="index.html#como-comprar">Como comprar</a>
+        <a href="index.html#personalizados">Personalizados</a>
+        <a href="index.html#sobre">Sobre</a>
+        <a href="acompanhar.html">Acompanhar pedido</a>
+        <a href="trocas-devolucoes.html">Trocas e devoluções</a>
+        <a href="politica-privacidade.html">Política de privacidade</a>
+      </div>
+      <div>
+        <h4>Categorias</h4>
+        <div id="rodapeCategorias"></div>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <a href="#" class="js-whats-geral">WhatsApp</a>
+        <a href="#" class="js-whats-assistencia">Assistência técnica</a>
+        <a href="#" id="linkInstagram" target="_blank" rel="noopener">Instagram</a>
+        <a href="#" id="linkEmail">E-mail</a>
+        <span id="textoCidade"></span>
+      </div>
+    </div>
+    <div class="container rodape__final">
+      <span>&copy; <span id="ano"></span> WT3D Impressão 3D. Todos os direitos reservados.</span>
+    </div>
+  </footer>
+
+  <a href="#" class="whats-flutuante js-whats-geral" aria-label="Falar no WhatsApp"><span class="icone-whats" aria-hidden="true"></span></a>
+
+  <!-- Scripts (ordem: config -> reserva -> comum -> pagina) -->
+  <script src="js/config.js"></script>
+  <script src="js/reserva.js"></script>
+  <script src="js/comum.js"></script>
+  <script src="js/pagina-acompanhar.js"></script>
+</body>
+</html>

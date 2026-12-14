@@ -1,10 +1,12 @@
 # =====================================================================
-# WT3D - CONFIGURACAO DO NETLIFY (site v11)
+# WT3D - CONFIGURACAO DO NETLIFY (site v12)
 # ---------------------------------------------------------------------
 # O site e publicado a partir do GitHub: cada alteracao enviada ao
 # repositorio atualiza o site sozinho. Nao ha "build": as paginas sao
 # publicadas como estao (pasta raiz) e as funcoes ficam em
-# netlify/functions (pagamento, frete, avisos do Mercado Pago).
+# netlify/functions (pagamento, frete, avisos do Mercado Pago,
+# acompanhamento do pedido e e-mail de confirmacao).
+# O e-mail de confirmacao sai pela ponte apps_script/ponte_email.gs.
 # As chaves secretas NAO ficam aqui: ficam no painel do Netlify
 # (Project configuration > Environment variables).
 # =====================================================================
@@ -20,6 +22,24 @@
 # Os arquivos internos das funcoes e de configuracao nao sao paginas do site
 [[redirects]]
   from = "/netlify/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/apps_script/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/node_modules/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/package-lock.json"
   to = "/404"
   status = 404
   force = true

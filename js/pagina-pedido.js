@@ -1,5 +1,5 @@
 /* =====================================================================
-   WT3D - PEDIDO RECEBIDO (v11)
+   WT3D - PEDIDO RECEBIDO (v12)
    ---------------------------------------------------------------------
    Endereco: pedido-recebido.html?pedido=S261213-4F7K
    O Mercado Pago traz o cliente de volta para esta pagina depois do
@@ -7,6 +7,7 @@
    aprovado / aguardando pagamento (Pix, boleto) / nao aprovado.
    Retirada com o vendedor: botao para combinar pelo WhatsApp.
    Enquanto o pagamento estiver pendente, consulta de novo a cada 8 s.
+   v12: botao "Acompanhar este pedido" e aviso do e-mail de confirmacao.
    ===================================================================== */
 
 const pedidoId = (new URLSearchParams(window.location.search).get("pedido") || "").trim().toUpperCase();
@@ -15,8 +16,8 @@ let tentativas = 0;
 const TEXTOS = {
   aprovado: {
     selo: "Pagamento aprovado", classe: "ok", titulo: "Obrigado pela compra!",
-    envio: "Recebemos o seu pagamento. Agora a sua peça entra na produção e você recebe o código de rastreio assim que ela for enviada.",
-    retirada: "Recebemos o seu pagamento. Agora é só combinar com a gente o dia e o local da retirada pelo WhatsApp."
+    envio: "Recebemos o seu pagamento e enviamos a confirmação para o seu e-mail. Agora a sua peça entra na produção; o código de rastreio aparece em \"Acompanhar pedido\" assim que ela for enviada.",
+    retirada: "Recebemos o seu pagamento e enviamos a confirmação para o seu e-mail. Agora é só combinar com a gente o dia e o local da retirada pelo WhatsApp."
   },
   pendente: {
     selo: "Aguardando pagamento", classe: "espera", titulo: "Pedido registrado",
@@ -45,6 +46,7 @@ function mostrar(d) {
   $("seloSituacao").className = "situacao__selo situacao__selo--" + t.classe;
   $("tituloSituacao").textContent = (d.cliente && d.status_pagamento === "aprovado") ? `${t.titulo}, ${d.cliente}!`.replace("!,", ",") : t.titulo;
   $("numeroPedido").textContent = d.pedido;
+  $("botaoAcompanhar").href = "acompanhar.html?pedido=" + encodeURIComponent(d.pedido);
   $("textoSituacao").textContent = t.texto || (retirada ? t.retirada : t.envio);
 
   // WhatsApp: combinar a retirada (pago) ou falar sobre o pedido
